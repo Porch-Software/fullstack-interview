@@ -7,6 +7,7 @@
     >
       <input
         type="tel"
+        maxlength="50"
         :value="phone"
         placeholder="Phone number"
         @input="updatePhone(index, $event.target.value)"
