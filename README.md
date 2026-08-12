@@ -75,3 +75,12 @@ Feel free to reach out to us if you need anything!
 * Bruce Cragun / Engineering Manager - bcragun@porch.software
 * Nick Farland / Engineering Manager - nfarland@porch.software
 * Shane Wilks / Engineering Manager - swilks@porch.software
+
+## Implementation Notes
+
+- Modeled clients as individual customers with multiple phone numbers.
+- Client archiving is handled as a soft archive. Phone numbers are removed normally when edited.
+- Client and phone updates are wrapped in a transaction so changes are saved together.
+- `GetAllClients` loads clients and phone numbers in two queries to avoid N+1 database calls.
+- Kept state local to the Vue components since the app does not need shared global state.
+- Authentication and user-level auditing were left out since they are outside the scope of the assignment.

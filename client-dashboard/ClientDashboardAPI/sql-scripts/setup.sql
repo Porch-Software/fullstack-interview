@@ -1,1 +1,34 @@
--- SQL setup scripts go here
+-- Clients + related phones. Soft-archive on Clients; no auth/users for this assignment.
+
+CREATE TABLE Clients (
+    Id INT AUTO_INCREMENT PRIMARY KEY,
+
+    FirstName VARCHAR(100) NOT NULL,
+    LastName VARCHAR(100) NOT NULL,
+    Email VARCHAR(255) NULL,
+
+    CreatedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UpdatedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    IsArchived BOOLEAN NOT NULL DEFAULT FALSE,
+    ArchivedAt DATETIME NULL
+);
+
+CREATE TABLE PhoneNumbers (
+    Id INT AUTO_INCREMENT PRIMARY KEY,
+    ClientId INT NOT NULL,
+
+    PhoneNumber VARCHAR(50) NOT NULL,
+
+    CreatedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UpdatedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT FK_PhoneNumbers_Clients
+        FOREIGN KEY (ClientId)
+        REFERENCES Clients(Id)
+        ON DELETE CASCADE,
+
+    INDEX IX_PhoneNumbers_ClientId (ClientId)
+);
