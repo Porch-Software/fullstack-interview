@@ -41,5 +41,40 @@ namespace ClientDashboardAPI.Controllers
             var phoneNumbers = await _clientRepository.GetPhoneNumbersByClientIdAsync(id);
             return Ok(phoneNumbers);
         }
+
+        [HttpPost]
+        public async Task<ActionResult<Client>> CreateClient(Client client)
+        {
+            var newClientId = await _clientRepository.CreateClientAsync(client);
+            var newClient = await _clientRepository.GetClientByIdAsync(newClientId);
+            return CreatedAtAction(nameof(GetClientById), new { id = newClientId }, newClient);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateClient(int id, Client client)
+        {
+            var existingClient = await _clientRepository.GetClientByIdAsync(id);
+            if (existingClient == null)
+            {
+                return NotFound();
+            }
+
+            client.ClientID = id;
+            await _clientRepository.UpdateClientAsync(client);
+            return NoContent();
+        }
+
+        [HttpPut("{id}/archive")]
+        public async Task<IActionResult> ArchiveClient(int id)
+        {
+            var existingClient = await _clientRepository.GetClientByIdAsync(id);
+            if (existingClient == null)
+            {
+                return NotFound();
+            }
+
+            await _clientRepository.ArchiveClientAsync(id);
+            return NoContent();
+        }
     }
 }
