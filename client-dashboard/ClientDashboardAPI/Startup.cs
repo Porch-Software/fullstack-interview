@@ -23,6 +23,7 @@ namespace ClientDashboardAPI
             services.AddCors();
             services.AddControllers();
             services.AddSingleton<Data.IDataConnectionFactory, Data.DataConnectionFactory>();
+            services.AddScoped<Repositories.IClientRepository, Repositories.ClientRepository>();
             services.AddSwaggerGen(c =>
             {
                 c.SwaggerDoc("v1", new OpenApiInfo
