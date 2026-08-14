@@ -18,6 +18,20 @@
         <input v-model="newClient.contactEmail" placeholder="Email" />
       </div>
 
+      <h3>Photo</h3>
+      <div class="image-picker">
+        <img
+          v-for="option in imageOptions"
+          :key="option.key"
+          :src="option.src"
+          :alt="option.label"
+          :title="option.label"
+          class="image-option"
+          :class="{ selected: newClient.imageOption === option.key }"
+          @click="newClient.imageOption = option.key"
+        />
+      </div>
+
       <h3>Phone Numbers</h3>
       <div v-for="(phone, index) in newClient.phoneNumbers" :key="index" class="form-row">
         <input v-model="phone.phoneNumber" placeholder="Phone Number" />
@@ -36,6 +50,7 @@
     <table v-else class="client-table">
       <thead>
         <tr>
+          <th>Photo</th>
           <th>Name</th>
           <th>Email</th>
         </tr>
@@ -47,6 +62,13 @@
           class="client-row"
           @click="goToClient(client.clientID)"
         >
+          <td>
+            <img
+              v-if="resolveClientImage(client.imageOption)"
+              :src="resolveClientImage(client.imageOption)"
+              class="thumbnail"
+            />
+          </td>
           <td>{{ client.firstName }} {{ client.lastName }}</td>
           <td>{{ client.contactEmail }}</td>
         </tr>
@@ -57,6 +79,7 @@
 
 <script>
 import clientService from '../services/clientService'
+import { clientImageOptions, resolveClientImage } from '../assets/clients'
 
 export default {
   name: 'ClientDashboard',
@@ -66,7 +89,8 @@ export default {
       loading: true,
       error: null,
       showCreateForm: false,
-      newClient: this.emptyClient()
+      newClient: this.emptyClient(),
+      imageOptions: clientImageOptions
     }
   },
   computed: {
@@ -78,12 +102,14 @@ export default {
     this.fetchClients()
   },
   methods: {
+    resolveClientImage,
     emptyClient() {
       return {
         firstName: '',
         lastName: '',
         middleName: '',
         contactEmail: '',
+        imageOption: null,
         phoneNumbers: []
       }
     },
@@ -178,6 +204,39 @@ export default {
 
 .form-actions {
   margin-top: 12px;
+}
+
+.image-picker {
+  display: flex;
+  gap: 10px;
+  margin: 8px 0 16px;
+}
+
+.image-option {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 3px solid transparent;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.image-option:hover {
+  opacity: 0.85;
+}
+
+.image-option.selected {
+  border-color: #42b983;
+  opacity: 1;
+}
+
+.thumbnail {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
 }
 
 .btn {

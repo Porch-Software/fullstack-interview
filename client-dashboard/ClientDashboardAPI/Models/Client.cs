@@ -10,6 +10,7 @@ namespace ClientDashboardAPI.Models
         public string MiddleName { get; set; }
         public string ContactEmail { get; set; }
         public bool IsArchived { get; set; }
+        public string ImageOption { get; set; }
         public List<PhoneNumbers> PhoneNumbers { get; set; } = new List<PhoneNumbers>();
     }
 }

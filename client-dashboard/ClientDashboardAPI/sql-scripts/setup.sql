@@ -5,7 +5,8 @@ CREATE TABLE Clients (
     MiddleName VARCHAR(100),
     ContactEmail VARCHAR(100) NOT NULL,
     CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    IsArchived BOOLEAN NOT NULL DEFAULT FALSE
+    IsArchived BOOLEAN NOT NULL DEFAULT FALSE,
+    ImageOption VARCHAR(50)
 );
 
 
@@ -18,12 +19,12 @@ CREATE TABLE PhoneNumbers (
     FOREIGN KEY (ClientID) REFERENCES Clients(ClientID)
 );
 
-INSERT INTO Clients (FirstName, LastName, MiddleName, ContactEmail, IsArchived) VALUES
-('Nathan', 'Lyon', 'Daniel.', 'nathan.lyon@gmail.com', FALSE),
-('John', 'Doe', 'A.', 'john.doe@example.com', FALSE),
-('Jane', 'Smith', NULL, 'jane.smith@example.com', TRUE),
-('Michael', 'Johnson', 'B.', 'michael.johnson@example.com', FALSE),
-('Emily', 'Davis', NULL, 'emily.davis@example.com', TRUE);
+INSERT INTO Clients (FirstName, LastName, MiddleName, ContactEmail, IsArchived, ImageOption) VALUES
+('Nathan', 'Lyon', 'Daniel.', 'nathan.lyon@gmail.com', FALSE, 'Louie'),
+('John', 'Doe', 'A.', 'john.doe@example.com', FALSE, 'Poe'),
+('Jane', 'Smith', NULL, 'jane.smith@example.com', TRUE, NULL),
+('Michael', 'Johnson', 'B.', 'michael.johnson@example.com', FALSE, 'Archie'),
+('Emily', 'Davis', NULL, 'emily.davis@example.com', TRUE, NULL);
 
 INSERT INTO PhoneNumbers (ClientID, PhoneNumber, PhoneType) VALUES
 (1, '123-456-7890', 'Mobile'),

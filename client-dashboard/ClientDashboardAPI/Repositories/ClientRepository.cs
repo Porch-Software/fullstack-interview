@@ -58,8 +58,8 @@ namespace ClientDashboardAPI.Repositories
         {
             using var connection = _connectionFactory.CreateConnection();
 
-            var insertClientQuery = @"INSERT INTO Clients (FirstName, LastName, MiddleName, ContactEmail)
-                                       VALUES (@FirstName, @LastName, @MiddleName, @ContactEmail);
+            var insertClientQuery = @"INSERT INTO Clients (FirstName, LastName, MiddleName, ContactEmail, ImageOption)
+                                       VALUES (@FirstName, @LastName, @MiddleName, @ContactEmail, @ImageOption);
                                        SELECT LAST_INSERT_ID();";
             var newClientId = await connection.ExecuteScalarAsync<int>(insertClientQuery, client);
 
@@ -79,7 +79,8 @@ namespace ClientDashboardAPI.Repositories
 
             var updateClientQuery = @"UPDATE Clients
                                        SET FirstName = @FirstName, LastName = @LastName,
-                                           MiddleName = @MiddleName, ContactEmail = @ContactEmail
+                                           MiddleName = @MiddleName, ContactEmail = @ContactEmail,
+                                           ImageOption = @ImageOption
                                        WHERE ClientID = @ClientID";
             await connection.ExecuteAsync(updateClientQuery, client);
 

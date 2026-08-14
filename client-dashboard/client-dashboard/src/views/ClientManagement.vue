@@ -14,6 +14,20 @@
         <input v-model="client.contactEmail" placeholder="Email" />
       </div>
 
+      <h3>Photo</h3>
+      <div class="image-picker">
+        <img
+          v-for="option in imageOptions"
+          :key="option.key"
+          :src="option.src"
+          :alt="option.label"
+          :title="option.label"
+          class="image-option"
+          :class="{ selected: client.imageOption === option.key }"
+          @click="client.imageOption = option.key"
+        />
+      </div>
+
       <h3>Phone Numbers</h3>
       <div v-for="(phone, index) in client.phoneNumbers" :key="index" class="form-row">
         <input v-model="phone.phoneNumber" placeholder="Phone Number" />
@@ -32,6 +46,7 @@
 
 <script>
 import clientService from '../services/clientService'
+import { clientImageOptions } from '../assets/clients'
 
 export default {
   name: 'ClientManagement',
@@ -39,7 +54,8 @@ export default {
     return {
       client: null,
       loading: true,
-      error: null
+      error: null,
+      imageOptions: clientImageOptions
     }
   },
   created() {
@@ -104,6 +120,31 @@ export default {
   margin-top: 16px;
   display: flex;
   gap: 8px;
+}
+
+.image-picker {
+  display: flex;
+  gap: 10px;
+  margin: 8px 0 16px;
+}
+
+.image-option {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 3px solid transparent;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.image-option:hover {
+  opacity: 0.85;
+}
+
+.image-option.selected {
+  border-color: #42b983;
+  opacity: 1;
 }
 
 .btn {
