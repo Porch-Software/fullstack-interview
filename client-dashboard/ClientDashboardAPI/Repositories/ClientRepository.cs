@@ -15,12 +15,8 @@ namespace ClientDashboardAPI.Repositories
 
         public ClientRepository(IConfiguration configuration)
         {
-            var host = configuration["DBHOST"] ?? "localhost";
-            var db = configuration["ConnectionStrings:MYSQL_DATABASE"] ?? "ClientDashboardDB";
-            var user = configuration["ConnectionStrings:MYSQL_USER"] ?? "newuser";
-            var pass = configuration["ConnectionStrings:MYSQL_PASSWORD"] ?? "password";
-
-            _connectionString = $"Server={host};Database={db};Uid={user};Pwd={pass};";
+            _connectionString = configuration.GetConnectionString("DefaultConnection") 
+                ?? throw new System.InvalidOperationException("Connection string 'DefaultConnection' not found.");
         }
 
         private IDbConnection CreateConnection()

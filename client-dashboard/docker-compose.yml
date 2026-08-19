@@ -42,5 +42,5 @@ services:
       - "5000:8080"
     restart: always
     environment: 
-      - DBHOST=database
+      - ConnectionStrings__DefaultConnection=Server=database;Database=ClientDashboardDB;Uid=newuser;Pwd=password;
       - ASPNETCORE_ENVIRONMENT=Development
