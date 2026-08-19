@@ -22,6 +22,9 @@ namespace ClientDashboardAPI
         {
             services.AddCors();
             services.AddControllers();
+            
+            services.AddScoped<ClientDashboardAPI.Repositories.IClientRepository, ClientDashboardAPI.Repositories.ClientRepository>();
+            
             services.AddSwaggerGen(c =>
             {
                 c.SwaggerDoc("v1", new OpenApiInfo
@@ -36,7 +39,7 @@ namespace ClientDashboardAPI
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
             app.UseCors(
-                options => options.WithOrigins("http://localhost:8080").AllowAnyMethod()
+                options => options.WithOrigins("http://localhost:8080").AllowAnyMethod().AllowAnyHeader()
             );
 
             if (env.IsDevelopment())
